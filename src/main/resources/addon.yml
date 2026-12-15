@@ -131,6 +131,9 @@ permissions:
   aoneblock.island.homes:
     description: Allow use of '/ob homes' command - list your homes
     default: TRUE
+  aoneblock.fly:
+    description: Allow use of '/ob fly' on islands where the player is a member
+    default: TRUE
   aoneblock.count:
     description: Allow use of '/ob count' command - show the block count and phase
     default: TRUE
