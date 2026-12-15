@@ -46,6 +46,8 @@ aoneblock:
     status: "<green>Phase: </green><aqua>[phase-name] </aqua><light_purple>| </light_purple><green>Blocks: </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total] </aqua><light_purple>| </light_purple><green>Progression: </green><aqua>[percent-done]</aqua>"
     not-active: "<red>Action Bar is not active for this island</red>"
   commands:
+    fly:
+      description: "Toggle flight while on an island where you are a member or higher"
     admin:
       setcount:
         parameters: "<name> <count> [lifetime]"
