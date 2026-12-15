@@ -19,6 +19,7 @@ import world.bentobox.aoneblock.dataobjects.OneBlockIslands;
 import world.bentobox.aoneblock.generators.ChunkGeneratorWorld;
 import world.bentobox.aoneblock.listeners.BlockListener;
 import world.bentobox.aoneblock.listeners.FinaleListener;
+import world.bentobox.aoneblock.listeners.FlyListener;
 import world.bentobox.aoneblock.listeners.BlockProtect;
 import world.bentobox.aoneblock.listeners.BossBarListener;
 import world.bentobox.aoneblock.listeners.HoloListener;
@@ -77,6 +78,8 @@ public class AOneBlock extends GameModeAddon {
     private AOneBlockPlaceholders phManager;
     /** The listener for hologram-related events */
     private HoloListener holoListener;
+    /** Tracks players who enabled island flight. */
+    private FlyListener flyListener;
 
     /**
      * Flag to enable or disable start safety for players.
@@ -204,6 +207,8 @@ public class AOneBlock extends GameModeAddon {
         registerListener(new NoBlockHandler(this));
         registerListener(new BlockProtect(this));
         registerListener(new JoinLeaveListener(this));
+        flyListener = new FlyListener(this);
+        registerListener(flyListener);
         registerListener(new InfoListener(this));
         // Note: bossBar is registered as a listener by the FlagsManager when the
         // ONEBLOCK_BOSSBAR or ONEBLOCK_ACTIONBAR flag is registered in onLoad, so it
@@ -427,6 +432,13 @@ public class AOneBlock extends GameModeAddon {
      */
     public AOneBlockPlaceholders getPlaceholdersManager() {
         return phManager;
+    }
+
+    /**
+     * @return the holoListener
+     */
+    public FlyListener getFlyListener() {
+        return flyListener;
     }
 
     /**
