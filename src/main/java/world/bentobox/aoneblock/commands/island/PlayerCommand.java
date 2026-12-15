@@ -19,6 +19,9 @@ public class PlayerCommand extends DefaultPlayerCommand {
 
         Settings settings = this.<AOneBlock>getAddon().getSettings();
 
+        // Flight
+        new IslandFlyCommand(this, "fly", new String[] {"fly"});
+
         // Count
         new IslandCountCommand(this,
                 settings.getCountCommand().split(" ")[0],
